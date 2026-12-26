@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10263b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Speasy · Patch review</title>
+  <link rel="icon" href="orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/evidence.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="earlier.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to patch</a>
+<header>
+  <div class="bar">
+    <a href="#integrals" class="brand"><img alt="" width="36" height="36" src="orbit.svg">Speasy<span>Patch review</span></a>
+    <span class="space"></span>
+    <span id="storage" role="status"></span>
+    <button class="top-btn" id="export">Export review</button>
+  </div>
+</header>
+<div id="layout">
+  <nav aria-label="Review queue" id="queue"></nav>
+  <main id="main" tabindex="-1">
+    <noscript>Enable JavaScript for the interactive checklist. <a href="assets/evidence.zip">Download the evidence</a> or <a href="assets/results.png">view the scientific results</a>.</noscript>
+  </main>
+  <aside id="review" aria-label="Your review"></aside>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<input type="file" accept="application/json,.json" id="restore" hidden>
+</body>
+</html>
