@@ -160,7 +160,23 @@ function pspPlot(k){
     <p class="detail">${k==='export'?'CDF and NetCDF yielded the same counts. Each positive integral enters the denominator once.':'Each day includes all recorded timestamps for one wedge. A single mismatched field fails that day.'}</p>`;
 }
 
-const figure = k => `<button class="textbtn" data-action="figure" data-name="${k==='409'?'mms-gap':'results'}">${ic('zoom',15)} ${k==='409'?'Enlarge plot':'Full comparison'}</button>`;
+const plots = {
+  integrals:['figures/wind-integrals','Daily vs. hourly integrals','Daily and hourly results differed for 3,215 Wind spectra before the fix. All 3,421 now agree.'],
+  export:['figures/psp-export','Widths after export','The estimated width of channel 32 was 21.95% too high in the first record. The fix preserves the original widths for all 32 channels.'],
+  interpolation:['figures/psp-interpolation','Coordinates after interpolation','Two of seven fields matched each day before the patch. All seven matched on each of three days after the patch.'],
+  '409':['mms-gap','MMS time series gaps','The same 9,087 MMS records with and without breaks at two gaps.'],
+  results:['results','All three comparisons','Overview of the Wind and Parker Solar Probe tests before and after the three fixes.']
+};
+const plotPath = k => 'assets/'+plots[k][0]+'.png';
+const plotBundle = '<a class="btn" href="assets/figures/speasy-figures.zip" download>'+ic('download')+' All 3 PNGs</a>';
+const figure = k => `<button class="textbtn" data-action="figure" data-name="${k}">${ic('zoom',15)} ${k==='409'?'Enlarge plot':'View figure'}</button>`;
+function gallery(){
+  return `<div class="row"><h2>Scientific figures</h2>${plotBundle}</div>
+  <div class="gallery">${primary.map(k=>`<button data-action="figure" data-name="${k}">
+    <img class="full" width="2520" height="1680" src="${plotPath(k)}" alt="">
+    <span>${num(k)} · ${items[k].short} ${ic('zoom',14)}</span></button>`).join('')}</div>
+    <button class="textbtn" data-action="figure" data-name="results">${ic('chart')} View combined comparison</button>`;
+}
 function evidence(k){
   const p=items[k];
   const science=primary.includes(k);
@@ -242,6 +258,7 @@ function reports(){
   return `<div class="over">Speasy / Verification</div><div class="row"><h1>All test reports</h1>${zip}</div>
     <p class="intro">Four of five regression checks failed on the earlier build. All five passed with the three scientific fixes applied.</p>
     <section class="story">${table([['Targeted suite','Tests','Details'],...runs])}${scope}
+    ${gallery()}
     <h2>Reproduce the checks</h2><p>Start from ${external(base+'/tree/'+revision,'a11f083')}. The ZIP includes the patches, input hashes, scripts, logs, derived Wind data and figures. Original mission files are retrieved separately from NASA.</p>
     ${logFile('REPRODUCE.md',EVIDENCE.reproduce)}
     ${groups.map(([title,n])=>`<h2>${title} <small>${n.length}</small></h2>${logs(n)}`).join('')}
@@ -341,8 +358,14 @@ const doneBackup=s=>order.filter(k=>s[k].decision).length;
 const actions={
   help, export:summary, close:()=>$('#modal').close(),
   figure:el=>{
-    const src='assets/'+el.dataset.name+'.png';
-    dialog('Before and after',`<img class="full" src="${src}" alt="${el.dataset.name==='results'?'Wind and PSP verification results':'MMS time series gaps'}"><a href="${src}" class="btn" download>${ic('download')} Download PNG</a>`,true);
+    const key=el.dataset.name;
+    const src=plotPath(key);
+    const [,title,description]=plots[key];
+    const more=primary.includes(key)?`${plotBundle}<button class="textbtn" data-action="figure" data-name="results">Full comparison</button>`:'';
+    dialog(title,`<div class="actions plot-actions">
+      <a class="btn" download href="${src}">${ic('download')} Download PNG</a>
+      <a class="btn" href="${src}" target="_blank" rel="noopener">${ic('zoom')} Full size</a>${more}
+      </div><img class="full detail-figure" src="${src}" alt="${esc(description)}">`,true);
   },
   review:()=>$('#review').scrollIntoView(),
   patch:()=>download(EVIDENCE.patches[current].filename,EVIDENCE.patches[current].diff),

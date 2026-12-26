@@ -261,3 +261,16 @@ dialog .full{margin-block:18px}
   .meta{gap:4px}
   .stats{font-size:11px}
 }
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.gallery button{display:block;background:white;border:1px solid var(--rule);overflow:hidden;border-radius:8px}
+.gallery button:hover{border-color:var(--teal)}
+.gallery img{height:auto}
+.gallery span{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 12px;font-size:13px;font-weight:600}
+.plot-actions{margin-top:14px}
+.detail-figure{max-height:calc(90vh - 175px);object-fit:contain}
+dialog .detail-figure{margin-bottom:0}
+@media(max-width:650px){
+  .gallery{grid-template-columns:1fr}
+  .gallery span{font-size:14px}
+  .plot-actions{gap:8px}
+}
